@@ -6,6 +6,7 @@ const USAGES = [
   { collection: "destinations", title: "name", fields: ["image", "gallery"], drafts: true },
   { collection: "gallery-items", title: "title", fields: ["image", "video", "poster"], drafts: false },
   { collection: "experiences", title: "title", fields: ["image"], drafts: false },
+  { collection: "announcements", title: "title", fields: ["poster"], drafts: false },
 ] as const satisfies readonly {
   collection: CollectionSlug;
   title: string;

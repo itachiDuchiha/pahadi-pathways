@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import { buildConfig } from "payload";
 import sharp from "sharp";
 
+import { Announcements } from "./cms/collections/Announcements";
 import { Destinations } from "./cms/collections/Destinations";
 import { Enquiries } from "./cms/collections/Enquiries";
 import { Experiences } from "./cms/collections/Experiences";
@@ -47,7 +48,7 @@ export default buildConfig({
     },
   },
   routes: { admin: "/ramram" },
-  collections: [Packages, Destinations, Testimonials, GalleryItems, Experiences, Enquiries, Media, Users],
+  collections: [Packages, Destinations, Testimonials, GalleryItems, Experiences, Announcements, Enquiries, Media, Users],
   globals: [PricingSettings, SiteSettings, LegalSettings, NotificationSettings, AnalyticsSettings],
   db: buildDbAdapter(process.env),
   sharp,
