@@ -84,6 +84,11 @@ describe("privacySections", () => {
     expect(body).not.toContain("will be published here");
   });
 
+  it("explains the one-day announcement cookie", () => {
+    expect(privacy).toMatch(/announcement, we store a cookie for one day/);
+    expect(privacy).toMatch(/holds no information about you/);
+  });
+
   it("mentions analytics only when it is enabled, naming the vendors", () => {
     expect(privacy).not.toMatch(/Google Analytics|Clarity|analytics cookies/);
 
