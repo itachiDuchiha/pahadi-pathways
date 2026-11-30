@@ -8,6 +8,7 @@
 
 ### Changed
 - Credited Silicon Garage in the footer (5f981f6).
+- Added a "Registered with Himachal Tourism" badge with the department logo under the footer branding; the logo lives in `public/badges/`, outside the images the seed uploads to the media library.
 - Mentioned the one-day announcement cookie on the privacy page (b6fe303).
 
 ## 2026-10-28
