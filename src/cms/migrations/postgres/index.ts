@@ -8,6 +8,7 @@ import * as migration_20261027_121131_analytics_settings from './20261027_121131
 import * as migration_20261028_073341_media_settings from './20261028_073341_media_settings';
 import * as migration_20261028_084037_gallery_videos from './20261028_084037_gallery_videos';
 import * as migration_20261130_070136_announcements from './20261130_070136_announcements';
+import * as migration_20261130_071208_job_openings from './20261130_071208_job_openings';
 
 export const migrations = [
   {
@@ -58,6 +59,11 @@ export const migrations = [
   {
     up: migration_20261130_070136_announcements.up,
     down: migration_20261130_070136_announcements.down,
-    name: '20261130_070136_announcements'
+    name: '20261130_070136_announcements',
+  },
+  {
+    up: migration_20261130_071208_job_openings.up,
+    down: migration_20261130_071208_job_openings.down,
+    name: '20261130_071208_job_openings'
   },
 ];

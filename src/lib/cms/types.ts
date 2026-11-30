@@ -199,3 +199,19 @@ export type LiveAnnouncement = {
   /** A site path or an https URL; `null` for a poster that only informs. */
   link: string | null;
 };
+
+/** Kinds of work the careers page lists; the CMS offers them as the `type` select options. */
+export const JOB_TYPES = ["Full-time", "Part-time", "Seasonal", "Freelance", "Internship"] as const;
+
+export type JobType = (typeof JOB_TYPES)[number];
+
+/** An open job as the careers page shows it. */
+export type JobOpening = {
+  id: number;
+  title: string;
+  location: string;
+  type: JobType;
+  paragraphs: string[];
+  /** The last day to apply, `YYYY-MM-DD` in India time; `null` when there is none. */
+  closesOn: string | null;
+};

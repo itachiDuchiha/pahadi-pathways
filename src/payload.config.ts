@@ -9,6 +9,7 @@ import { Destinations } from "./cms/collections/Destinations";
 import { Enquiries } from "./cms/collections/Enquiries";
 import { Experiences } from "./cms/collections/Experiences";
 import { GalleryItems } from "./cms/collections/GalleryItems";
+import { JobOpenings } from "./cms/collections/JobOpenings";
 import { Media } from "./cms/collections/Media";
 import { Packages } from "./cms/collections/Packages";
 import { Testimonials } from "./cms/collections/Testimonials";
@@ -48,7 +49,7 @@ export default buildConfig({
     },
   },
   routes: { admin: "/ramram" },
-  collections: [Packages, Destinations, Testimonials, GalleryItems, Experiences, Announcements, Enquiries, Media, Users],
+  collections: [Packages, Destinations, Testimonials, GalleryItems, Experiences, Announcements, JobOpenings, Enquiries, Media, Users],
   globals: [PricingSettings, SiteSettings, LegalSettings, NotificationSettings, AnalyticsSettings],
   db: buildDbAdapter(process.env),
   sharp,

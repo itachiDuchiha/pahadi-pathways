@@ -73,6 +73,7 @@ export interface Config {
     'gallery-items': GalleryItem;
     experiences: Experience;
     announcements: Announcement;
+    'job-openings': JobOpening;
     enquiries: Enquiry;
     media: Media;
     users: User;
@@ -89,6 +90,7 @@ export interface Config {
     'gallery-items': GalleryItemsSelect<false> | GalleryItemsSelect<true>;
     experiences: ExperiencesSelect<false> | ExperiencesSelect<true>;
     announcements: AnnouncementsSelect<false> | AnnouncementsSelect<true>;
+    'job-openings': JobOpeningsSelect<false> | JobOpeningsSelect<true>;
     enquiries: EnquiriesSelect<false> | EnquiriesSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
@@ -451,6 +453,38 @@ export interface Announcement {
   createdAt: string;
 }
 /**
+ * Jobs shown on the Careers page. Applicants are asked to send their CV by email or WhatsApp, using the contact details in Site settings.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "job-openings".
+ */
+export interface JobOpening {
+  id: number;
+  /**
+   * For example Tour coordinator
+   */
+  title: string;
+  /**
+   * Switch off to hide this job without deleting it.
+   */
+  open?: boolean | null;
+  /**
+   * For example Manali, or Remote
+   */
+  location: string;
+  type: 'Full-time' | 'Part-time' | 'Seasonal' | 'Freelance' | 'Internship';
+  /**
+   * What the job involves and who you are looking for. Leave a blank line between paragraphs.
+   */
+  description: string;
+  /**
+   * Optional. The job stops showing after this day.
+   */
+  closesOn?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "enquiries".
  */
@@ -572,6 +606,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'announcements';
         value: number | Announcement;
+      } | null)
+    | ({
+        relationTo: 'job-openings';
+        value: number | JobOpening;
       } | null)
     | ({
         relationTo: 'enquiries';
@@ -823,6 +861,20 @@ export interface AnnouncementsSelect<T extends boolean = true> {
   link?: T;
   startsAt?: T;
   endsAt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "job-openings_select".
+ */
+export interface JobOpeningsSelect<T extends boolean = true> {
+  title?: T;
+  open?: T;
+  location?: T;
+  type?: T;
+  description?: T;
+  closesOn?: T;
   updatedAt?: T;
   createdAt?: T;
 }

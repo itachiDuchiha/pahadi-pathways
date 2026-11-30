@@ -9,6 +9,7 @@ export type RevalidateKind =
   | "testimonial"
   | "gallery"
   | "experience"
+  | "job"
   | "pricing"
   | "site"
   | "legal"
@@ -26,6 +27,7 @@ const TAGS: Record<RevalidateKind, string> = {
   testimonial: "testimonials",
   gallery: "gallery-items",
   experience: "experiences",
+  job: "job-openings",
   pricing: "pricing-settings",
   site: "site-settings",
   legal: "legal-settings",
@@ -39,6 +41,7 @@ const LISTINGS: Record<RevalidateKind, string | null> = {
   testimonial: "/reviews",
   gallery: "/gallery",
   experience: "/experiences",
+  job: "/careers",
   pricing: "/packages",
   site: null,
   legal: null,
