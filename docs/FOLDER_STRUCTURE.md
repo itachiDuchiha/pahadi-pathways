@@ -62,8 +62,10 @@ of the documentation.
   page, `error.tsx`, `not-found.tsx` and `sitemap.ts`.
 - `src/app/(frontend)/[...missing]/` — catch-all that returns the site's
   not-found page.
+- `src/app/(frontend)/api/current-announcement/` — `GET /api/current-announcement`: the announcement live right now, for the home page popup.
 - `src/app/(frontend)/api/package-enquiry/` — `POST /api/package-enquiry` route.
 - `src/app/(frontend)/api/trip-enquiry/` — `POST /api/trip-enquiry` route.
+- `src/app/(frontend)/careers/` — careers page listing the open jobs; rebuilt on save and at least hourly.
 - `src/app/(frontend)/contact/` — contact page.
 - `src/app/(frontend)/destinations/` — destinations listing page.
 - `src/app/(frontend)/destinations/[slug]/` — destination detail page, statically generated.
@@ -155,7 +157,9 @@ of the documentation.
   and security headers, with tests.
 - `src/lib/` — SEO helpers, server-side pricing, structured data and
   `llms.txt` builders, the privacy and terms prose (`legal-copy.ts`) and
-  the analytics consent rules (`consent.ts`), the image size budget rules
+  the analytics consent rules (`consent.ts`), the announcement scheduling
+  and once-a-day rules (`announcements.ts`, `announcement-seen.ts`), the
+  careers rules (`careers.ts`), the image size budget rules
   used by `scripts/optimize-images.ts` (`image-budget.ts`) and the
   Turnstile key check (`captcha-config.ts`), each with a colocated test.
 - `src/lib/cms/` — the typed data layer the site reads content through:

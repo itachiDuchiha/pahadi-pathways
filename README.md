@@ -116,8 +116,8 @@ that the owner knows; it is deliberately not written in any documentation,
 ### Roles
 
 - **Editors** create, edit, publish and delete packages, destinations,
-  testimonials, gallery items, experiences and media, edit the pricing
-  tables, and read stored enquiries.
+  testimonials, gallery items, experiences, announcements, job openings
+  and media, edit the pricing tables, and read stored enquiries.
 - **Admins** can do everything editors can, and additionally manage user
   accounts, edit the site settings (phone, WhatsApp, email, social links,
   tagline), the legal settings (grievance officer, data contact email,
@@ -193,6 +193,46 @@ clear the shell history afterwards so the password is not kept there.
   too.
 - Replacing or editing an image revalidates every page, since an image can
   appear anywhere on the site.
+
+### Announcements
+
+An announcement is a poster that pops up on the home page. It is
+deliberately generic: an offer, a hiring notice or anything else is a
+poster image, an optional link and a start and end time.
+
+- In the admin, open **Announcements**, add one, choose the poster from
+  the media library and set **Starts at** and **Ends at** (in your own
+  local time). The poster is the whole message, so put the text in the
+  image and describe it in the image's alt text.
+- **Link** is optional: a page on this site such as `/careers` or
+  `/packages`, or a full `https://` address. With a link the whole poster
+  is clickable (other websites open in a new tab).
+- Only one announcement can be live at a time. Saving is refused when the
+  dates overlap another enabled announcement, and the message names it;
+  one may start at the moment another ends. Switch **Enabled** off to
+  stop an announcement without deleting it.
+- It starts and stops on its dates with no further action. The home page
+  asks the server (`GET /api/current-announcement`) shortly after it
+  loads, so the server's clock decides and upcoming posters are not
+  visible to the public before their start.
+- A visitor sees the same announcement at most once a day: showing it
+  sets a one-day cookie (`thc-announcement-seen`). Editing the
+  announcement, or a new one going live, shows it again. On a first visit
+  the popup waits until the cookie banner has been answered.
+- The popup appears on the home page only.
+
+### Careers
+
+- **Job openings** in the admin feed the public `/careers` page (linked
+  from the footer). Each has a title, location, type, description (leave
+  a blank line between paragraphs) and an optional last day to apply.
+- There is no application form and nothing about applicants is stored:
+  each job has **Apply by email** and **Apply on WhatsApp** buttons that
+  use the email and WhatsApp number from Site settings, pre-filled with
+  the job title.
+- A job disappears when it is switched off (**Open**), deleted, or the
+  day after its last day to apply (India time). With no open jobs the
+  page says so.
 
 ### Previewing drafts
 
