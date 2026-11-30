@@ -14,6 +14,7 @@ const staticRoutes = [
   "/gallery",
   "/reviews",
   "/contact",
+  "/careers",
   "/privacy",
   "/terms",
 ];

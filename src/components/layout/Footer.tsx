@@ -81,6 +81,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/careers" className="transition-colors duration-300 hover:text-[#C89A3D]">
+                  Careers
+                </Link>
+              </li>
+              <li>
                 <Link href="/privacy" className="transition-colors duration-300 hover:text-[#C89A3D]">
                   Privacy
                 </Link>
@@ -232,10 +237,18 @@ export default function Footer() {
             © 2026 The Himalayan Compass. All rights reserved.
           </p>
 
-          <p className="whitespace-nowrap">
+          <p className="sm:whitespace-nowrap">
             Crafted with{" "}
             <span className="text-[#C89A3D]">♥</span>{" "}
-            for mountain travelers.
+            for mountain travelers by{" "}
+            <a
+              href="https://silicongarage.in"
+              target="_blank"
+              rel="noopener"
+              className="font-semibold text-gray-300 transition-colors duration-300 hover:text-[#C89A3D]"
+            >
+              Silicon Garage
+            </a>
           </p>
         </div>
       </div>
