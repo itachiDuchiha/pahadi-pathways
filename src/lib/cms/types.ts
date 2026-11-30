@@ -189,3 +189,13 @@ export type Legal = {
   deletionWindowMonths: number;
   retentionStatement: string;
 };
+
+/** The announcement live right now, as the home page popup receives it. */
+export type LiveAnnouncement = {
+  id: number;
+  /** Changes whenever the announcement is edited, so an edit shows again. */
+  version: string;
+  image: { url: string; width: number; height: number; alt: string };
+  /** A site path or an https URL; `null` for a poster that only informs. */
+  link: string | null;
+};
