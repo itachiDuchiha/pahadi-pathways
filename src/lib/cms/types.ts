@@ -189,3 +189,29 @@ export type Legal = {
   deletionWindowMonths: number;
   retentionStatement: string;
 };
+
+/** The announcement live right now, as the home page popup receives it. */
+export type LiveAnnouncement = {
+  id: number;
+  /** Changes whenever the announcement is edited, so an edit shows again. */
+  version: string;
+  image: { url: string; width: number; height: number; alt: string };
+  /** A site path or an https URL; `null` for a poster that only informs. */
+  link: string | null;
+};
+
+/** Kinds of work the careers page lists; the CMS offers them as the `type` select options. */
+export const JOB_TYPES = ["Full-time", "Part-time", "Seasonal", "Freelance", "Internship"] as const;
+
+export type JobType = (typeof JOB_TYPES)[number];
+
+/** An open job as the careers page shows it. */
+export type JobOpening = {
+  id: number;
+  title: string;
+  location: string;
+  type: JobType;
+  paragraphs: string[];
+  /** The last day to apply, `YYYY-MM-DD` in India time; `null` when there is none. */
+  closesOn: string | null;
+};

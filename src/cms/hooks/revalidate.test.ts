@@ -67,6 +67,7 @@ describe("pathsFor", () => {
     ["testimonial", "/reviews"],
     ["gallery", "/gallery"],
     ["experience", "/experiences"],
+    ["job", "/careers"],
   ] as const)("revalidates the %s listing", (kind, listing) => {
     expect(paths(kind, {})).toEqual(expect.arrayContaining([listing, ...COMMON]));
   });
@@ -124,6 +125,7 @@ describe("tagFor", () => {
     expect(tagFor("destination")).toBe("destinations");
     expect(tagFor("testimonial")).toBe("testimonials");
     expect(tagFor("gallery")).toBe("gallery-items");
+    expect(tagFor("job")).toBe("job-openings");
     expect(tagFor("experience")).toBe("experiences");
     expect(tagFor("pricing")).toBe("pricing-settings");
     expect(tagFor("site")).toBe("site-settings");

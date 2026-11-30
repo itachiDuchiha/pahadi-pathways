@@ -1,4 +1,5 @@
 import type {
+  Announcement as AnnouncementDoc,
   Destination as DestinationDoc,
   Experience as ExperienceDoc,
   GalleryItem as GalleryItemDoc,
@@ -15,6 +16,7 @@ import type {
   Destination,
   Experience,
   GalleryItem,
+  LiveAnnouncement,
   Package,
   PackagePricing,
   PricingOption,
@@ -248,5 +250,30 @@ export function mapExperience(doc: ExperienceDoc): Experience {
     description: doc.description,
     image: mediaUrl(doc.image, `experience "${doc.title}"`, "image"),
     icon: doc.icon,
+  };
+}
+
+/**
+ * What the home page popup needs from an announcement, and nothing else
+ * (the collection is not publicly readable). An announcement whose poster
+ * file is missing is left out (`null`, with one warning): a placeholder
+ * popup would be worse than none.
+ */
+export function mapAnnouncement(doc: AnnouncementDoc, exists: FileExists = mediaFileExists): LiveAnnouncement | null {
+  const owner = `announcement "${doc.title}"`;
+  const poster = populated(doc.poster, owner, "poster");
+  if (!poster.url) throw new Error(`Media for "poster" on ${owner} has no URL.`);
+
+  const name = storedName(poster.url, poster.filename);
+  if (!exists(name) || !poster.width || !poster.height) {
+    warnMissing(name, `leaving ${owner} out`);
+    return null;
+  }
+
+  return {
+    id: doc.id,
+    version: doc.updatedAt,
+    link: doc.link?.trim() || null,
+    image: { url: mediaPath(poster.url), width: poster.width, height: poster.height, alt: poster.alt },
   };
 }

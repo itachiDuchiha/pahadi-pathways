@@ -9,6 +9,8 @@ const nextConfig: NextConfig = {
   images: {
     localPatterns: [
       { pathname: "/images/**", search: "" },
+      // Third-party marks (kept out of /images, which seeds the media library).
+      { pathname: "/badges/**", search: "" },
       { pathname: "/api/media/file/**" },
     ],
   },

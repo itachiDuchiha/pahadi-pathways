@@ -1,5 +1,6 @@
 "use client";
 
+import { useRef } from "react";
 import {
   ChevronDown,
   MapPin,
@@ -49,6 +50,11 @@ export function DestinationField({
     destinationButtonRef,
   } = planner;
 
+  // Whether the list was open when the press on the text box began. The
+  // press focuses the box, which opens the list before the click arrives,
+  // so the click alone cannot tell a first click from a second one.
+  const wasOpenOnPress = useRef(false);
+
   return (
           <div className="relative min-w-0 flex-[1.9]">
             <button
@@ -58,7 +64,8 @@ export function DestinationField({
                 setIsDateOpen(false);
                 setIsTravelersOpen(false);
                 setIsChildAgeOpen(false);
-                setIsDestinationOpen(true);
+                // A second click closes it, like the date and traveller fields.
+                setIsDestinationOpen((open) => !open);
               }}
               className="
                 flex
@@ -133,9 +140,15 @@ export function DestinationField({
                       false
                     );
                   }}
-                  onClick={(e) =>
-                    e.stopPropagation()
-                  }
+                  onMouseDown={() => {
+                    wasOpenOnPress.current = isDestinationOpen;
+                  }}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    // Focus already opened a closed list; a click on an
+                    // open one closes it. Typing opens it again.
+                    setIsDestinationOpen(!wasOpenOnPress.current);
+                  }}
                   placeholder="Where would you like to go?"
                   className="
                     mt-0.5

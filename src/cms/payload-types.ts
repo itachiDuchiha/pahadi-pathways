@@ -72,6 +72,8 @@ export interface Config {
     testimonials: Testimonial;
     'gallery-items': GalleryItem;
     experiences: Experience;
+    announcements: Announcement;
+    'job-openings': JobOpening;
     enquiries: Enquiry;
     media: Media;
     users: User;
@@ -87,6 +89,8 @@ export interface Config {
     testimonials: TestimonialsSelect<false> | TestimonialsSelect<true>;
     'gallery-items': GalleryItemsSelect<false> | GalleryItemsSelect<true>;
     experiences: ExperiencesSelect<false> | ExperiencesSelect<true>;
+    announcements: AnnouncementsSelect<false> | AnnouncementsSelect<true>;
+    'job-openings': JobOpeningsSelect<false> | JobOpeningsSelect<true>;
     enquiries: EnquiriesSelect<false> | EnquiriesSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
@@ -414,6 +418,73 @@ export interface Experience {
   createdAt: string;
 }
 /**
+ * A poster that pops up on the home page between its start and end time. Only one announcement can be live at a time. A visitor sees the same announcement at most once a day.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "announcements".
+ */
+export interface Announcement {
+  id: number;
+  /**
+   * Only for this list, for example Diwali offer 2026. Visitors do not see it.
+   */
+  title: string;
+  /**
+   * Switch off to stop showing this announcement without deleting it.
+   */
+  enabled?: boolean | null;
+  /**
+   * The poster is the whole announcement, so put the message in the image. Its alt text (set on the image) is read out to visitors who cannot see it.
+   */
+  poster: number | Media;
+  /**
+   * Optional. Where a click on the poster goes: a page on this site such as /careers or /packages, or a full https:// address. Leave empty for a poster that only informs.
+   */
+  link?: string | null;
+  /**
+   * In your own local time.
+   */
+  startsAt: string;
+  /**
+   * The announcement stops showing at this time.
+   */
+  endsAt: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Jobs shown on the Careers page. Applicants are asked to send their CV by email or WhatsApp, using the contact details in Site settings.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "job-openings".
+ */
+export interface JobOpening {
+  id: number;
+  /**
+   * For example Tour coordinator
+   */
+  title: string;
+  /**
+   * Switch off to hide this job without deleting it.
+   */
+  open?: boolean | null;
+  /**
+   * For example Manali, or Remote
+   */
+  location: string;
+  type: 'Full-time' | 'Part-time' | 'Seasonal' | 'Freelance' | 'Internship';
+  /**
+   * What the job involves and who you are looking for. Leave a blank line between paragraphs.
+   */
+  description: string;
+  /**
+   * Optional. The job stops showing after this day.
+   */
+  closesOn?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "enquiries".
  */
@@ -531,6 +602,14 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'experiences';
         value: number | Experience;
+      } | null)
+    | ({
+        relationTo: 'announcements';
+        value: number | Announcement;
+      } | null)
+    | ({
+        relationTo: 'job-openings';
+        value: number | JobOpening;
       } | null)
     | ({
         relationTo: 'enquiries';
@@ -768,6 +847,34 @@ export interface ExperiencesSelect<T extends boolean = true> {
   image?: T;
   icon?: T;
   order?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "announcements_select".
+ */
+export interface AnnouncementsSelect<T extends boolean = true> {
+  title?: T;
+  enabled?: T;
+  poster?: T;
+  link?: T;
+  startsAt?: T;
+  endsAt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "job-openings_select".
+ */
+export interface JobOpeningsSelect<T extends boolean = true> {
+  title?: T;
+  open?: T;
+  location?: T;
+  type?: T;
+  description?: T;
+  closesOn?: T;
   updatedAt?: T;
   createdAt?: T;
 }

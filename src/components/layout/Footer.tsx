@@ -46,6 +46,26 @@ export default function Footer() {
               journeys through Shimla, Manali and Spiti with trusted
               local experts.
             </p>
+
+            {/* The wording must match the registration certificate. */}
+            <div className="mt-5 flex items-center gap-3">
+              <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-white p-1.5 shadow-lg">
+                <Image
+                  src="/badges/himachal-tourism.webp"
+                  alt="Himachal Tourism logo"
+                  width={96}
+                  height={96}
+                  className="h-full w-full object-contain"
+                />
+              </span>
+              <p className="text-sm leading-5 text-gray-300">
+                <span className="block text-[10px] font-bold uppercase tracking-[0.2em] text-[#C89A3D]">
+                  Registered with
+                </span>
+                <span className="font-semibold text-white">Himachal Tourism</span>
+                <span className="block text-xs text-gray-400">Government of Himachal Pradesh</span>
+              </p>
+            </div>
           </div>
 
           {/* EXPLORE */}
@@ -78,6 +98,11 @@ export default function Footer() {
               <li>
                 <Link href="/contact" className="transition-colors duration-300 hover:text-[#C89A3D]">
                   Contact
+                </Link>
+              </li>
+              <li>
+                <Link href="/careers" className="transition-colors duration-300 hover:text-[#C89A3D]">
+                  Careers
                 </Link>
               </li>
               <li>
@@ -232,10 +257,18 @@ export default function Footer() {
             © 2026 The Himalayan Compass. All rights reserved.
           </p>
 
-          <p className="whitespace-nowrap">
+          <p className="sm:whitespace-nowrap">
             Crafted with{" "}
             <span className="text-[#C89A3D]">♥</span>{" "}
-            for mountain travelers.
+            for mountain travelers by{" "}
+            <a
+              href="https://silicongarage.in"
+              target="_blank"
+              rel="noopener"
+              className="font-semibold text-gray-300 transition-colors duration-300 hover:text-[#C89A3D]"
+            >
+              Silicon Garage
+            </a>
           </p>
         </div>
       </div>

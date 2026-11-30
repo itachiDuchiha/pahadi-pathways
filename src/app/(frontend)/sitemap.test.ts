@@ -12,7 +12,8 @@ describe("sitemap", () => {
   it("lists every package and destination page and never a draft preview", async () => {
     const urls = (await sitemap()).map((entry) => entry.url);
 
-    expect(urls.length).toBe(1 + 8 + packages.length + allDestinations.length);
+    expect(urls.length).toBe(1 + 9 + packages.length + allDestinations.length);
+    expect(urls.some((url) => url.endsWith("/careers"))).toBe(true);
     expect(urls.some((url) => url.includes("/preview/"))).toBe(false);
   });
 });

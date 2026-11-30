@@ -6,9 +6,11 @@ import FeaturedDestinations from "@/components/home/FeaturedDestinations";
 import WhyChooseUs from "@/components/home/WhyChooseUs";
 import Testimonials from "@/components/home/Testimonials";
 import CallToAction from "@/components/home/CallToAction";
+import AnnouncementPopup from "@/components/home/AnnouncementPopup";
 
 import JsonLd from "@/components/seo/JsonLd";
 
+import { getAnalyticsSettings } from "@/lib/cms/analytics";
 import { getPackages } from "@/lib/cms/packages";
 import { getTestimonials } from "@/lib/cms/testimonials";
 import { defaultDescription, pageMetadata } from "@/lib/seo";
@@ -28,7 +30,11 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Home() {
-  const [packages, testimonials] = await Promise.all([getPackages(), getTestimonials()]);
+  const [packages, testimonials, analytics] = await Promise.all([
+    getPackages(),
+    getTestimonials(),
+    getAnalyticsSettings(),
+  ]);
 
   return (
     <>
@@ -45,6 +51,8 @@ export default async function Home() {
       <WhyChooseUs />
 
       <CallToAction />
+
+      <AnnouncementPopup analyticsEnabled={analytics.enabled} />
     </>
   );
 }

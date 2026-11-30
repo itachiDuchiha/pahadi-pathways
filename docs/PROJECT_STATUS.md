@@ -22,7 +22,7 @@ A modern travel website focused on handcrafted Himalayan journeys. The company l
 
 ---
 
-## Status as of 2026-10-28
+## Status as of 2026-11-30
 
 The site's content, images and prices are now managed in Payload CMS,
 which runs inside the Next.js app. The rebrand to The Himalayan Compass is
@@ -60,6 +60,12 @@ complete.
 - Live preview (done): packages and destinations can be previewed as
   drafts beside the admin form, at Mobile, Tablet and Desktop sizes, on a
   signed-in-only route that is never indexed.
+- Announcements (done): editors schedule a poster with an optional link
+  and a start and end time; the live one pops up on the home page once a
+  day per visitor. Only one can be live at a time.
+- Careers (done): job openings managed in the CMS appear on `/careers`;
+  applicants send their CV by email or WhatsApp, and nothing about them
+  is stored.
 - Gallery videos (done): a gallery item is an image or an MP4/WebM video
   (up to 100 MB) with a poster image; the gallery page shows a video
   section when any exist.

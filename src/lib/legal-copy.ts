@@ -53,6 +53,10 @@ function deletion(legal: Legal): string {
   return `If you want your data deleted, email us at ${legal.dataContactEmail} and it will be deleted within ${months(legal.deletionWindowMonths)}.`;
 }
 
+/** The one-day cookie set by the home page announcement popup. */
+const ANNOUNCEMENT_COOKIE =
+  "When the home page shows an announcement, we store a cookie for one day so that the same announcement is not shown to you again. It only names the announcement and holds no information about you.";
+
 function list(items: string[]): string {
   if (items.length <= 1) return items.join("");
   return `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;
@@ -88,6 +92,7 @@ export function privacySections(legal: Legal, options: PrivacyOptions): Section[
       heading: "What We Collect",
       paragraphs: [
         "When you use our trip planner, contact form or package enquiry form, we collect the information you choose to share with us: your name, phone number, email address, travel dates, party size and any message or trip details you include.",
+        ANNOUNCEMENT_COOKIE,
       ],
     },
     {

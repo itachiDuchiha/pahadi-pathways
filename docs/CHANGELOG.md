@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-11-30
+
+### Added
+- Scheduled home page announcements in the CMS: a poster with an optional link and a start and end time, shown as a popup on the home page once a day per visitor (one-day cookie, set when shown), with overlapping dates refused so only one is live at a time and upcoming posters kept private behind `GET /api/current-announcement` (4b80a9f, 26bb005, b6fe303).
+- Added job openings to the CMS and a `/careers` page listing the open ones, with apply-by-email and apply-on-WhatsApp buttons and no application form; linked from the footer and the sitemap (e10e02b, 5f981f6).
+
+### Changed
+- Credited Silicon Garage in the footer (5f981f6).
+- Added a "Registered with Himachal Tourism" badge with the department logo under the footer branding; the logo lives in `public/badges/`, outside the images the seed uploads to the media library.
+- Mentioned the one-day announcement cookie on the privacy page (b6fe303).
+
 ## 2026-10-28
 
 ### Added
