@@ -220,6 +220,12 @@ poster image, an optional link and a start and end time.
   announcement, or a new one going live, shows it again. On a first visit
   the popup waits until the cookie banner has been answered.
 - The popup appears on the home page only.
+- Limits worth knowing: the announcement itself (dates, link, name) is
+  private until it is live, but its poster is an ordinary media library
+  image, and the media library is publicly listable, so do not upload a
+  poster that must stay secret before its start. The overlap check runs
+  per save; if a bulk edit ever leaves two enabled announcements
+  overlapping, the site shows the one that started last.
 
 ### Careers
 

@@ -123,6 +123,8 @@ export default function AnnouncementPopup({ analyticsEnabled }: Props) {
       width={image.width}
       height={image.height}
       sizes="(max-width: 640px) 92vw, 640px"
+      // The load is the popup's only trigger, so never leave it to lazy loading.
+      loading="eager"
       // Shown, and remembered for a day, only once the poster is ready.
       onLoad={() => {
         setLoaded(true);
