@@ -24,19 +24,19 @@
     "cms:set-password": "tsx scripts/cms-set-password.ts"
   },
   "dependencies": {
-    "@payloadcms/db-postgres": "3.92.0",
-    "@payloadcms/db-sqlite": "3.92.0",
-    "@payloadcms/live-preview-react": "3.92.0",
-    "@payloadcms/next": "3.92.0",
+    "@payloadcms/db-postgres": "3.94.2",
+    "@payloadcms/db-sqlite": "3.94.2",
+    "@payloadcms/live-preview-react": "3.94.2",
+    "@payloadcms/next": "3.94.2",
     "graphql": "^16.14.2",
-    "lucide-react": "^1.24.0",
+    "lucide-react": "^1.83.0",
     "next": "^16.4.2",
-    "payload": "3.92.0",
-    "react": "19.2.4",
-    "react-dom": "19.2.4",
+    "payload": "3.94.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "react-icons": "^5.7.0",
-    "resend": "^6.33.0",
-    "sharp": "^0.35.5",
+    "resend": "^6.41.0",
+    "sharp": "^0.35.6",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -45,11 +45,11 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "^16.4.2",
+    "eslint-config-next": "^16.4.6",
     "tailwindcss": "^4",
     "tsx": "^4.23.15",
     "typescript": "^5",
-    "vitest": "^5.0.5"
+    "vitest": "^5.1.2"
   },
   "overrides": {
     "dompurify": "3.4.17",
